@@ -72,51 +72,51 @@ $\pi = (a_1, \dots, a_T)$는 한 에피소드에서 정해진 정책, $a_t$는 �
 목표와 보상:
 
 ```math
-\max_{\theta}\; J(\theta)=\mathbb{E}_{\pi\sim\pi_\theta}\big[\,r(\pi)\,\big] \tag{1}
+\max_{\theta}\; J(\theta)=\mathbb{E}_{\pi\sim\pi_\theta}\big[\,r(\pi)\,\big] \qquad (1)
 ```
 
 ```math
-r(\pi)=-\,\alpha\,\max\big(0,\;\mathrm{acc}_{\mathrm{FP32}}-\mathrm{acc}(\pi)\big)-\beta\,\frac{L_{\mathrm{LUT}}(\pi)}{L_{\mathrm{LUT}}(\mathrm{FP32})}-\gamma\left(\frac{\mathrm{BitOps}(\pi)}{\mathrm{BitOps}(\mathrm{FP32})}-1\right),\qquad \alpha=10,\;\beta=\gamma=1 \tag{2}
+r(\pi)=-\,\alpha\,\max\big(0,\;\mathrm{acc}_{\mathrm{FP32}}-\mathrm{acc}(\pi)\big)-\beta\,\frac{L_{\mathrm{LUT}}(\pi)}{L_{\mathrm{LUT}}(\mathrm{FP32})}-\gamma\left(\frac{\mathrm{BitOps}(\pi)}{\mathrm{BitOps}(\mathrm{FP32})}-1\right) \qquad (2)
 ```
 
 ```math
-\mathrm{acc}(\pi)=\frac{1}{N}\sum_{i=1}^{N}\frac{1+\cos\big(z_i^{\mathrm{FP32}},\,z_i^{\pi}\big)}{2} \tag{3}
+\mathrm{acc}(\pi)=\frac{1}{N}\sum_{i=1}^{N}\frac{1+\cos\big(z_i^{\mathrm{FP32}},\,z_i^{\pi}\big)}{2} \qquad (3)
 ```
 
 ```math
-L_{\mathrm{LUT}}(\pi)=\sum_{t=1}^{T}\ell_{\mathrm{LUT}}\big(\mathrm{op}_t,\ \mathrm{shape}_t,\ a_t\big) \tag{4}
+L_{\mathrm{LUT}}(\pi)=\sum_{t=1}^{T}\ell_{\mathrm{LUT}}\big(\mathrm{op}_t,\ \mathrm{shape}_t,\ a_t\big) \qquad (4)
 ```
 
 ```math
-\mathrm{BitOps}(\pi)=\sum_{t=1}^{T}\mathrm{FLOPs}_t\cdot b(a_t)\cdot b_{\mathrm{act}},\qquad \mathrm{FLOPs}_t=2\,M_tK_tN_t \tag{5}
+\mathrm{BitOps}(\pi)=\sum_{t=1}^{T}\mathrm{FLOPs}_t\cdot b(a_t)\cdot b_{\mathrm{act}},\qquad \mathrm{FLOPs}_t=2\,M_tK_tN_t \qquad (5)
 ```
 
-$z_i$는 윈도우의 이미지·텍스트 임베딩($N$개), $\ell_{\mathrm{LUT}}$는 연산자·형상·정밀도별 실측 지연 표의 조회값, $b(a_t)$는 가중치 비트 수, $b_{\mathrm{act}}$는 활성값 비트 수(백엔드별 고정)입니다.
+$z_i$는 윈도우의 이미지·텍스트 임베딩($N$개), $\ell_{\mathrm{LUT}}$는 연산자·형상·정밀도별 실측 지연 표의 조회값, $b(a_t)$는 가중치 비트 수, $b_{\mathrm{act}}$는 활성값 비트 수(백엔드별 고정)입니다. 보상 가중치는 $\alpha = 10$, $\beta = \gamma = 1$입니다.
 
 정책과 갱신:
 
 ```math
-\pi_\theta(a_{1:T})=\prod_{t=1}^{T}p_\theta(a_t\mid t),\qquad p_\theta(k\mid t)=\frac{\exp\theta_{t,k}}{\sum_{j}\exp\theta_{t,j}} \tag{6}
+\pi_\theta(a_{1:T})=\prod_{t=1}^{T}p_\theta(a_t\mid t),\qquad p_\theta(k\mid t)=\frac{\exp\theta_{t,k}}{\sum_{j}\exp\theta_{t,j}} \qquad (6)
 ```
 
 ```math
-a_t=\operatorname*{arg\,max}_{k}\,\big(\theta_{t,k}+g_{t,k}\big),\qquad g_{t,k}\sim\mathrm{Gumbel}(0,1) \tag{7}
+a_t=\arg\max_{k}\,\big(\theta_{t,k}+g_{t,k}\big),\qquad g_{t,k}\sim\mathrm{Gumbel}(0,1) \qquad (7)
 ```
 
 ```math
-A_u=r_u-b_{u-1},\qquad b_u=0.9\,b_{u-1}+0.1\,r_u,\qquad b_0=r_1 \tag{8}
+A_u=r_u-b_{u-1},\qquad b_u=0.9\,b_{u-1}+0.1\,r_u,\qquad b_0=r_1 \qquad (8)
 ```
 
 ```math
-\mathcal{L}(\theta)=-A_u\,\log\pi_\theta(a_{1:T})-c_H\sum_{t=1}^{T}H\big(p_\theta(\cdot\mid t)\big),\qquad c_H=0.01 \tag{9}
+\mathcal{L}(\theta)=-A_u\,\log\pi_\theta(a_{1:T})-c_H\sum_{t=1}^{T}H\big(p_\theta(\cdot\mid t)\big),\qquad c_H=0.01 \qquad (9)
 ```
 
 ```math
-\nabla_\theta J(\theta)=\mathbb{E}_{\pi\sim\pi_\theta}\Big[\big(r(\pi)-b\big)\,\nabla_\theta\log\pi_\theta(a_{1:T})\Big]\approx A_u\sum_{t=1}^{T}\nabla_\theta\log p_\theta(a_t\mid t) \tag{10}
+\nabla_\theta J(\theta)=\mathbb{E}_{\pi\sim\pi_\theta}\Big[\big(r(\pi)-b\big)\,\nabla_\theta\log\pi_\theta(a_{1:T})\Big]\approx A_u\sum_{t=1}^{T}\nabla_\theta\log p_\theta(a_t\mid t) \qquad (10)
 ```
 
 ```math
-\pi^{\star}=\operatorname*{arg\,max}_{\pi\,\in\,\{\pi^{(1)},\dots,\pi^{(8)}\}}\;r_{\mathrm{val}}(\pi) \tag{11}
+\pi^{\star}=\arg\max_{\pi\in\Pi}\;r_{\mathrm{val}}(\pi),\qquad \Pi=\{\pi^{(1)},\dots,\pi^{(8)}\} \qquad (11)
 ```
 
 $u$는 갱신 번호입니다. 기준선은 첫 보상으로 초기화하고, advantage는 갱신 전 기준선으로 계산합니다.
