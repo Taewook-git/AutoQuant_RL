@@ -1,0 +1,113 @@
+% Equations used in report/AutoQuant_RL_Report_v3.pptx.
+% The slides embed these as images typeset from this LaTeX source.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+% obj
+\begin{equation}
+\tag{1}
+\max_{\theta}\; J(\theta)=\mathbb{E}_{\pi\sim\pi_\theta}\big[\,r(\pi)\,\big]
+\end{equation}
+
+% reward
+\begin{equation}
+\tag{2}
+r(\pi)=-\,\alpha\,\max\!\big(0,\;\mathrm{acc}_{\mathrm{FP32}}-\mathrm{acc}(\pi)\big)\;-\;\beta\,\frac{L_{\mathrm{LUT}}(\pi)}{L_{\mathrm{LUT}}(\mathrm{FP32})}\;-\;\gamma\left(\frac{\mathrm{BitOps}(\pi)}{\mathrm{BitOps}(\mathrm{FP32})}-1\right),\qquad \alpha=10,\;\; \beta=\gamma=1
+\end{equation}
+
+% acc
+\begin{equation}
+\tag{3}
+\mathrm{acc}(\pi)=\frac{1}{N}\sum_{i=1}^{N}\frac{1+\cos\!\big(z_i^{\mathrm{FP32}},\,z_i^{\pi}\big)}{2}
+\end{equation}
+
+% lat
+\begin{equation}
+\tag{4}
+L_{\mathrm{LUT}}(\pi)=\sum_{t=1}^{T}\ell_{\mathrm{LUT}}\big(\mathrm{op}_t,\ \mathrm{shape}_t,\ a_t\big)
+\end{equation}
+
+% bitops
+\begin{equation}
+\tag{5}
+\mathrm{BitOps}(\pi)=\sum_{t=1}^{T}\mathrm{FLOPs}_t\cdot b(a_t)\cdot b_{\mathrm{act}},\qquad \mathrm{FLOPs}_t=2\,M_tK_tN_t
+\end{equation}
+
+% policy
+\begin{equation}
+\tag{6}
+\pi_\theta(a_{1:T})=\prod_{t=1}^{T}p_\theta(a_t\mid t),\qquad p_\theta(k\mid t)=\frac{\exp\theta_{t,k}}{\sum_{j}\exp\theta_{t,j}}
+\end{equation}
+
+% sample
+\begin{equation}
+\tag{7}
+a_t=\operatorname*{arg\,max}_{k}\,\big(\theta_{t,k}+g_{t,k}\big),\qquad g_{t,k}\sim\mathrm{Gumbel}(0,1)
+\end{equation}
+
+% adv
+\begin{equation}
+\tag{8}
+A_u=r_u-b_{u-1},\qquad b_u=0.9\,b_{u-1}+0.1\,r_u,\qquad b_0=r_1
+\end{equation}
+
+% loss
+\begin{equation}
+\tag{9}
+\mathcal{L}(\theta)=-A_u\,\log\pi_\theta(a_{1:T})\;-\;c_H\sum_{t=1}^{T}H\big(p_\theta(\cdot\mid t)\big),\qquad c_H=0.01
+\end{equation}
+
+% grad
+\begin{equation}
+\tag{10}
+\nabla_\theta J(\theta)=\mathbb{E}_{\pi\sim\pi_\theta}\!\Big[\big(r(\pi)-b\big)\,\nabla_\theta\log\pi_\theta(a_{1:T})\Big]\;\approx\;A_u\sum_{t=1}^{T}\nabla_\theta\log p_\theta(a_t\mid t)
+\end{equation}
+
+% topk
+\begin{equation}
+\tag{11}
+\pi^{\star}=\operatorname*{arg\,max}_{\pi\,\in\,\{\pi^{(1)},\dots,\pi^{(8)}\}}\;r_{\mathrm{val}}(\pi)
+\end{equation}
+
+% dtop1
+\begin{equation*}
+\Delta\mathrm{Top\text{-}1}(\pi)=\mathrm{Top\text{-}1}(\pi)-\mathrm{Top\text{-}1}(\mathrm{FP32})\;\;[\%\mathrm{p}]
+\end{equation*}
+
+% speed
+\begin{equation*}
+\mathrm{Speedup}(\pi)=\frac{L_{\mathrm{meas}}(\mathrm{FP32})}{L_{\mathrm{meas}}(\pi)}
+\end{equation*}
+
+% ratio
+\begin{equation*}
+\mathrm{BitOps\ ratio}(\pi)=\frac{\mathrm{BitOps}(\pi)}{\mathrm{BitOps}(\mathrm{FP32})}
+\end{equation*}
+
+% pearson
+\begin{equation*}
+\rho=\mathrm{corr}\big(L_{\mathrm{LUT}}(\pi),\;L_{\mathrm{meas}}(\pi)\big)
+\end{equation*}
+
+% adv_reinforce
+\begin{equation*}
+A=r-b,\quad b\leftarrow 0.9\,b+0.1\,r
+\end{equation*}
+
+% adv_ppo
+\begin{equation*}
+\hat{A}_t=\sum_{l\ge 0}(\gamma\lambda)^{l}\,\delta_{t+l},\quad \delta_t=r_t+\gamma V_\phi(s_{t+1})-V_\phi(s_t)
+\end{equation*}
+
+% adv_grpo
+\begin{equation*}
+\hat{A}_i=\frac{r_i-\operatorname{mean}(r_1,\dots,r_G)}{\operatorname{std}(r_1,\dots,r_G)}
+\end{equation*}
+
+% ppo_clip
+\begin{equation*}
+L^{\mathrm{CLIP}}(\theta)=\mathbb{E}_t\Big[\min\big(\rho_t\hat{A}_t,\ \mathrm{clip}(\rho_t,\,1-\epsilon,\,1+\epsilon)\,\hat{A}_t\big)\Big],\quad \rho_t=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_{\mathrm{old}}}(a_t\mid s_t)}
+\end{equation*}
+
+\end{document}

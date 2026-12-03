@@ -1,0 +1,57 @@
+2026-12-02 14:11:58,001 - train_search - INFO - GPU backend capabilities - TE:False FP8:False FP4:False | BNB8:False BNB4:False
+2026-12-02 14:12:16,491 - real_model_evaluator - INFO - Initialized real model evaluator: workload=clip_joint, model=openai/clip-vit-base-patch16, device=cuda:0
+2026-12-02 14:12:16,642 - train_search - INFO - Shuffled training split for windowed training (seed=42)
+2026-12-02 14:12:25,418 - real_model_evaluator - INFO - Initialized real model evaluator: workload=clip_joint, model=openai/clip-vit-base-patch16, device=cuda:0
+2026-12-02 14:12:25,419 - train_search - INFO - Computing baseline accuracy on 256 eval samples (this may take a while)…
+2026-12-02 14:13:55,263 - train_search - INFO - Baseline accuracy computed in 89.8 s
+2026-12-02 14:13:55,265 - train_search - INFO - Starting Architecture Search (Gumbel-REINFORCE) | backend=cpu ddp=False world=1 device=cuda evaluator=cuda:0
+2026-12-02 14:13:55,265 - train_search - INFO - Preflight: clip_joint split=train | text_batches=10 image_batches=10 | sample=data/eval/coco/train2014/COCO_train2014_000000057870.jpg
+2026-12-02 14:13:55,265 - train_search - INFO - Preflight: LUT missing=0 (strict=True)
+2026-12-02 14:13:55,281 - train_search - INFO - Using Gumbel-REINFORCE (tau: 1.000->0.500 over 200) | ema_beta=0.90
+2026-12-02 14:14:02,099 - train_search - INFO - Epoch 1 | Window 1 [τ=1.000]: reward=-0.5504, acc=0.9905, latency=40.69ms, acc_diff=0.0095, latency_ratio=0.979, bitops_ratio=0.476, bitops=1.916e+13
+2026-12-02 14:14:08,384 - train_search - INFO - Epoch 1 | Window 2 [τ=0.998]: reward=-0.5046, acc=0.9898, latency=40.70ms, acc_diff=0.0102, latency_ratio=0.980, bitops_ratio=0.423, bitops=1.702e+13
+2026-12-02 14:14:14,565 - train_search - INFO - Epoch 1 | Window 3 [τ=0.995]: reward=-0.5497, acc=0.9873, latency=40.72ms, acc_diff=0.0127, latency_ratio=0.980, bitops_ratio=0.442, bitops=1.779e+13
+2026-12-02 14:14:20,900 - train_search - INFO - Epoch 1 | Window 4 [τ=0.993]: reward=-0.5988, acc=0.9870, latency=40.83ms, acc_diff=0.0130, latency_ratio=0.983, bitops_ratio=0.486, bitops=1.956e+13
+2026-12-02 14:14:27,403 - train_search - INFO - Epoch 1 | Window 5 [τ=0.990]: reward=-0.5505, acc=0.9854, latency=40.69ms, acc_diff=0.0146, latency_ratio=0.979, bitops_ratio=0.425, bitops=1.710e+13
+2026-12-02 14:14:33,677 - train_search - INFO - Epoch 1 | Window 6 [τ=0.988]: reward=-0.5298, acc=0.9865, latency=40.70ms, acc_diff=0.0135, latency_ratio=0.979, bitops_ratio=0.416, bitops=1.672e+13
+2026-12-02 14:14:39,923 - train_search - INFO - Epoch 1 | Window 7 [τ=0.985]: reward=-0.6075, acc=0.9872, latency=40.87ms, acc_diff=0.0128, latency_ratio=0.984, bitops_ratio=0.496, bitops=1.994e+13
+2026-12-02 14:14:46,384 - train_search - INFO - Epoch 1 | Window 8 [τ=0.983]: reward=-0.5217, acc=0.9910, latency=40.79ms, acc_diff=0.0090, latency_ratio=0.982, bitops_ratio=0.450, bitops=1.810e+13
+2026-12-02 14:14:53,302 - train_search - INFO - Epoch 1 | Window 9 [τ=0.980]: reward=-0.5681, acc=0.9876, latency=40.68ms, acc_diff=0.0124, latency_ratio=0.979, bitops_ratio=0.465, bitops=1.869e+13
+2026-12-02 14:14:59,861 - train_search - INFO - Epoch 1 | Window 10 [τ=0.978]: reward=-0.4782, acc=0.9870, latency=40.69ms, acc_diff=0.0130, latency_ratio=0.979, bitops_ratio=0.369, bitops=1.485e+13
+2026-12-02 14:15:07,090 - train_search - INFO - Epoch 1 | Window 11 [τ=0.975]: reward=-0.5661, acc=0.9856, latency=40.77ms, acc_diff=0.0144, latency_ratio=0.981, bitops_ratio=0.440, bitops=1.772e+13
+2026-12-02 14:15:13,924 - train_search - INFO - Epoch 1 | Window 12 [τ=0.973]: reward=-0.5638, acc=0.9860, latency=40.94ms, acc_diff=0.0140, latency_ratio=0.985, bitops_ratio=0.438, bitops=1.762e+13
+2026-12-02 14:15:20,243 - train_search - INFO - Epoch 1 | Window 13 [τ=0.970]: reward=-0.5189, acc=0.9859, latency=40.74ms, acc_diff=0.0141, latency_ratio=0.981, bitops_ratio=0.397, bitops=1.597e+13
+2026-12-02 14:15:26,852 - train_search - INFO - Epoch 1 | Window 14 [τ=0.968]: reward=-0.5929, acc=0.9863, latency=40.88ms, acc_diff=0.0137, latency_ratio=0.984, bitops_ratio=0.472, bitops=1.898e+13
+2026-12-02 14:15:33,190 - train_search - INFO - Epoch 1 | Window 15 [τ=0.965]: reward=-0.5879, acc=0.9866, latency=40.86ms, acc_diff=0.0134, latency_ratio=0.984, bitops_ratio=0.470, bitops=1.892e+13
+2026-12-02 14:15:39,662 - train_search - INFO - Epoch 1 | Window 16 [τ=0.963]: reward=-0.6056, acc=0.9854, latency=40.70ms, acc_diff=0.0146, latency_ratio=0.980, bitops_ratio=0.480, bitops=1.929e+13
+2026-12-02 14:15:46,625 - train_search - INFO - Epoch 1 | Window 17 [τ=0.960]: reward=-0.6524, acc=0.9831, latency=40.94ms, acc_diff=0.0169, latency_ratio=0.985, bitops_ratio=0.498, bitops=2.004e+13
+2026-12-02 14:15:53,087 - train_search - INFO - Epoch 1 | Window 18 [τ=0.958]: reward=-0.4377, acc=0.9875, latency=40.75ms, acc_diff=0.0125, latency_ratio=0.981, bitops_ratio=0.332, bitops=1.336e+13
+2026-12-02 14:15:59,326 - train_search - INFO - Epoch 1 | Window 19 [τ=0.955]: reward=-0.6159, acc=0.9794, latency=40.69ms, acc_diff=0.0206, latency_ratio=0.979, bitops_ratio=0.430, bitops=1.731e+13
+2026-12-02 14:16:05,565 - train_search - INFO - Epoch 1 | Window 20 [τ=0.953]: reward=-0.5386, acc=0.9886, latency=40.83ms, acc_diff=0.0114, latency_ratio=0.983, bitops_ratio=0.442, bitops=1.778e+13
+2026-12-02 14:16:12,092 - train_search - INFO - Epoch 1 | Window 21 [τ=0.950]: reward=-0.5648, acc=0.9850, latency=40.86ms, acc_diff=0.0150, latency_ratio=0.983, bitops_ratio=0.431, bitops=1.735e+13
+2026-12-02 14:16:18,503 - train_search - INFO - Epoch 1 | Window 22 [τ=0.948]: reward=-0.5785, acc=0.9907, latency=40.96ms, acc_diff=0.0093, latency_ratio=0.986, bitops_ratio=0.499, bitops=2.007e+13
+2026-12-02 14:16:24,899 - train_search - INFO - Epoch 1 | Window 23 [τ=0.945]: reward=-0.5206, acc=0.9904, latency=40.77ms, acc_diff=0.0096, latency_ratio=0.981, bitops_ratio=0.443, bitops=1.783e+13
+2026-12-02 14:16:31,232 - train_search - INFO - Epoch 1 | Window 24 [τ=0.943]: reward=-0.6023, acc=0.9903, latency=40.92ms, acc_diff=0.0097, latency_ratio=0.985, bitops_ratio=0.521, bitops=2.095e+13
+2026-12-02 14:16:37,679 - train_search - INFO - Epoch 1 | Window 25 [τ=0.940]: reward=-0.6353, acc=0.9835, latency=40.87ms, acc_diff=0.0165, latency_ratio=0.984, bitops_ratio=0.486, bitops=1.956e+13
+2026-12-02 14:16:44,401 - train_search - INFO - Epoch 1 | Window 26 [τ=0.938]: reward=-0.5732, acc=0.9884, latency=40.83ms, acc_diff=0.0116, latency_ratio=0.983, bitops_ratio=0.474, bitops=1.908e+13
+2026-12-02 14:16:51,098 - train_search - INFO - Epoch 1 | Window 27 [τ=0.935]: reward=-0.5694, acc=0.9827, latency=40.75ms, acc_diff=0.0173, latency_ratio=0.981, bitops_ratio=0.416, bitops=1.673e+13
+2026-12-02 14:16:57,311 - train_search - INFO - Epoch 1 | Window 28 [τ=0.932]: reward=-0.5411, acc=0.9868, latency=40.87ms, acc_diff=0.0132, latency_ratio=0.984, bitops_ratio=0.425, bitops=1.711e+13
+2026-12-02 14:17:03,571 - train_search - INFO - Epoch 1 | Window 29 [τ=0.930]: reward=-0.5133, acc=0.9887, latency=40.60ms, acc_diff=0.0113, latency_ratio=0.977, bitops_ratio=0.423, bitops=1.703e+13
+2026-12-02 14:17:09,860 - train_search - INFO - Epoch 1 | Window 30 [τ=0.927]: reward=-0.5652, acc=0.9846, latency=40.82ms, acc_diff=0.0154, latency_ratio=0.982, bitops_ratio=0.429, bitops=1.724e+13
+2026-12-02 14:18:34,778 - train_search - INFO - Top-K adaptive rerank: target_unique=8 max_samples=32 top_p=0.95 temp=0.700 | weights(acc=10.000, lat=1.000, bops=1.000)
+2026-12-02 14:18:36,283 - train_search - INFO - Top-K[uniq 1/8 | attempts 1] reward=-0.4796 | acc=0.9916 | latency=40.75 ms (ratio=0.981) | bitops_ratio=0.415 | size=205.735 MB
+2026-12-02 14:18:37,605 - train_search - INFO - Top-K[uniq 2/8 | attempts 2] reward=-0.4808 | acc=0.9888 | latency=40.64 ms (ratio=0.978) | bitops_ratio=0.390 | size=208.211 MB
+2026-12-02 14:18:38,938 - train_search - INFO - Top-K[uniq 3/8 | attempts 3] reward=-0.4854 | acc=0.9912 | latency=40.77 ms (ratio=0.981) | bitops_ratio=0.416 | size=211.401 MB
+2026-12-02 14:18:40,239 - train_search - INFO - Top-K[uniq 4/8 | attempts 4] reward=-0.4852 | acc=0.9872 | latency=40.69 ms (ratio=0.979) | bitops_ratio=0.377 | size=203.576 MB
+2026-12-02 14:18:41,548 - train_search - INFO - Top-K[uniq 5/8 | attempts 5] reward=-0.5227 | acc=0.9880 | latency=40.75 ms (ratio=0.981) | bitops_ratio=0.422 | size=205.372 MB
+2026-12-02 14:18:42,889 - train_search - INFO - Top-K[uniq 6/8 | attempts 6] reward=-0.4294 | acc=0.9896 | latency=40.72 ms (ratio=0.980) | bitops_ratio=0.345 | size=184.737 MB
+2026-12-02 14:18:44,241 - train_search - INFO - Top-K[uniq 7/8 | attempts 7] reward=-0.5090 | acc=0.9899 | latency=40.74 ms (ratio=0.981) | bitops_ratio=0.427 | size=221.200 MB
+2026-12-02 14:18:45,586 - train_search - INFO - Top-K[uniq 8/8 | attempts 8] reward=-0.5109 | acc=0.9909 | latency=40.83 ms (ratio=0.983) | bitops_ratio=0.437 | size=218.220 MB
+2026-12-02 14:18:45,586 - train_search - INFO - Top-K adaptive summary: unique=8 attempts=8 dup=0 (0.0%)
+2026-12-02 14:18:45,586 - train_search - INFO - Top-K winner: reward=-0.4294 | acc=0.9896 | latency=40.72 ms (ratio=0.980) | bitops_ratio=0.345 | size=184.737 MB
+2026-12-02 14:18:45,614 - train_search - INFO - Saved best policy to outputs/quickstart_clip_vit_b16/layer_bits.json
+2026-12-02 14:18:45,617 - train_search - INFO - Mirrored policy to outputs/policies/config/quickstart_clip_vit_b16/cpu_autoquant.json
+2026-12-02 14:18:45,619 - train_search - INFO - Wrote training trace to outputs/quickstart_clip_vit_b16/results.csv
+2026-12-02 14:18:51,538 - train_search - INFO - Measured latency for best policy: 50.529 ms
+2026-12-02 14:18:51,538 - train_search - INFO - run_training() completed.
+2026-12-02 14:18:51,862 - train_search - INFO - main() exiting.

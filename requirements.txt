@@ -1,0 +1,20 @@
+# Core (required for search, evaluation, tests)
+torch>=2.1
+torchvision
+transformers>=4.40
+huggingface_hub
+pyyaml
+numpy
+pillow
+matplotlib
+pytest
+
+# Optional: evaluation datasets (ImageNet-V2, Flickr30k, ...) via scripts/download_eval_datasets.py
+datasets
+
+# Optional backends (install only what the target machine supports)
+# GPU backend, FP8/FP4 weights (Linux + NVIDIA GPU):
+#   bitsandbytes>=0.43.0
+#   transformer_engine        # NVIDIA Transformer Engine; easiest via the NGC PyTorch container
+# CPU backend, measuring a new latency LUT:
+#   openvino>=2025.0

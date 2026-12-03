@@ -1,0 +1,13 @@
+defaults:
+  prompt_template: a photo of a {}
+  batch_size: 32
+  num_workers: 0
+datasets:
+- name: imagenet1k
+  kind: image_folder
+  root: data/eval/imagenet1k/val
+  splits:
+    val: val
+  prompt_template: a photo of a {}
+  tasks:
+  - zero_shot

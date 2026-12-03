@@ -1,0 +1,325 @@
+model_name: clip_vitb16_joint
+action_space:
+  gpu:
+    weights:
+    - fp4
+    - fp8
+    - fp16
+    activations:
+    - a16
+  cpu:
+    weights:
+    - fp32
+    - w8
+    - w4
+    activations:
+    - a32
+layer_mappings:
+  vision_layer_0:
+    prefix: vision_layer_
+    count: 12
+  text_layer_0:
+    prefix: text_layer_
+    count: 12
+target_latency_ms: 120
+ 
+weight_penalty: 0.0
+reward:
+  normalization: fp32_delta
+  lat_weight: 1.0
+  acc_weight: 10.0
+  bops_weight: 1.0
+tensor_specs:
+- layer: vision_layer_0
+  module: q_proj
+  op: q_proj
+  shape:
+  - 1
+  - 197
+  - 768
+  gemm:
+  - 197
+  - 768
+  - 768
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+- layer: vision_layer_0
+  module: k_proj
+  op: k_proj
+  shape:
+  - 1
+  - 197
+  - 768
+  gemm:
+  - 197
+  - 768
+  - 768
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+- layer: vision_layer_0
+  module: v_proj
+  op: v_proj
+  shape:
+  - 1
+  - 197
+  - 768
+  gemm:
+  - 197
+  - 768
+  - 768
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+- layer: vision_layer_0
+  module: o_proj
+  op: o_proj
+  shape:
+  - 1
+  - 197
+  - 768
+  gemm:
+  - 197
+  - 768
+  - 768
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+- layer: vision_layer_0
+  module: ffn1
+  op: ffn1
+  shape:
+  - 1
+  - 197
+  - 3072
+  gemm:
+  - 197
+  - 768
+  - 3072
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+- layer: vision_layer_0
+  module: ffn2
+  op: ffn2
+  shape:
+  - 1
+  - 197
+  - 768
+  gemm:
+  - 197
+  - 3072
+  - 768
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+- layer: text_layer_0
+  module: q_proj
+  op: q_proj
+  shape:
+  - 1
+  - 77
+  - 512
+  gemm:
+  - 77
+  - 512
+  - 512
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+- layer: text_layer_0
+  module: k_proj
+  op: k_proj
+  shape:
+  - 1
+  - 77
+  - 512
+  gemm:
+  - 77
+  - 512
+  - 512
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+- layer: text_layer_0
+  module: v_proj
+  op: v_proj
+  shape:
+  - 1
+  - 77
+  - 512
+  gemm:
+  - 77
+  - 512
+  - 512
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+- layer: text_layer_0
+  module: o_proj
+  op: o_proj
+  shape:
+  - 1
+  - 77
+  - 512
+  gemm:
+  - 77
+  - 512
+  - 512
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+- layer: text_layer_0
+  module: ffn1
+  op: ffn1
+  shape:
+  - 1
+  - 77
+  - 2048
+  gemm:
+  - 77
+  - 512
+  - 2048
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+- layer: text_layer_0
+  module: ffn2
+  op: ffn2
+  shape:
+  - 1
+  - 77
+  - 512
+  gemm:
+  - 77
+  - 2048
+  - 512
+  weights:
+  - fp32
+  - fp16
+  - fp8
+  - fp4
+  - w8
+  - w4
+  activations:
+  - a32
+  - a16
+evaluation:
+  workload: clip_joint
+  device: cuda:0
+  dataset_type: karpathy
+  dataset_karpathy_json: data/eval/coco/karpathy/dataset_coco.json
+  dataset_images_root: data/eval/coco/
+  dataset_split: train
+  dataset_split_val: val
+  text_field: text
+  seq_len: 77
+  batch_size: 4096
+  calibration_samples: 256
+  eval_samples: 4096
+  amp: true
+latency:
+  strict_missing: true
+latency_lut:
+  gpu: latency_lut/luts/gpu_bnb.json
+  cpu: latency_lut/luts/cpu_openvino.json
+logging:
+  save_dir: outputs/joint_search
+arch:
+  policy_lr: 3e-4
+  num_epochs: 1
+  num_eval_samples: 4096
+  top_k: 8
+  top_k_adaptive: true
+  top_k_min_unique: 8
+  top_k_max_samples: 32
+  top_k_top_p: 0.95
+  top_k_temperature: 0.7
+  gumbel_tau_start: 1.0
+  gumbel_tau_end: 0.5
+  entropy_coef_start: 0.01
+  entropy_coef_end: 0.01
+full_evaluation:
+  enabled: true
+  suite_config: config/eval_suite.yaml
+training:
+  compute_device: cuda
+ 

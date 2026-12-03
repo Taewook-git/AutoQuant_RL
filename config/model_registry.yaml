@@ -1,0 +1,121 @@
+families:
+  clip:
+    text_seq_len: 77
+    models:
+    - id: clip_vit_b16
+      hf_hub_id: openai/clip-vit-base-patch16
+      image_size: 224
+      eval_batch_size: 1024
+    - id: clip_vit_b32
+      hf_hub_id: openai/clip-vit-base-patch32
+      image_size: 224
+      eval_batch_size: 1024
+    - id: clip_vit_l14
+      hf_hub_id: openai/clip-vit-large-patch14
+      image_size: 224
+      eval_batch_size: 1024
+    - id: clip_vit_l14_336
+      hf_hub_id: openai/clip-vit-large-patch14-336
+      image_size: 336
+      eval_batch_size: 1024
+  siglip:
+    text_seq_len: 64
+    models:
+    - id: siglip_base_patch16_224
+      hf_hub_id: google/siglip-base-patch16-224
+      image_size: 224
+      eval_batch_size: 1024
+    - id: siglip_base_patch16_256
+      hf_hub_id: google/siglip-base-patch16-256
+      image_size: 256
+      eval_batch_size: 1024
+    - id: siglip_base_patch16_384
+      hf_hub_id: google/siglip-base-patch16-384
+      image_size: 384
+      eval_batch_size: 1024
+    - id: siglip_base_patch16_512
+      hf_hub_id: google/siglip-base-patch16-512
+      image_size: 512
+      eval_batch_size: 1024
+    - id: siglip_large_patch16_384
+      hf_hub_id: google/siglip-large-patch16-384
+      image_size: 384
+      eval_batch_size: 1024
+  siglip2:
+    text_seq_len: 64
+    models:
+    - id: siglip2_base_patch16_224
+      hf_hub_id: google/siglip2-base-patch16-224
+      image_size: 224
+      eval_batch_size: 1024
+    - id: siglip2_base_patch16_256
+      hf_hub_id: google/siglip2-base-patch16-256
+      image_size: 256
+      eval_batch_size: 1024
+    - id: siglip2_base_patch16_384
+      hf_hub_id: google/siglip2-base-patch16-384
+      image_size: 384
+      eval_batch_size: 1024
+    - id: siglip2_base_patch16_512
+      hf_hub_id: google/siglip2-base-patch16-512
+      image_size: 512
+      eval_batch_size: 1024
+    - id: siglip2_base_patch32_256
+      hf_hub_id: google/siglip2-base-patch32-256
+      image_size: 256
+      eval_batch_size: 1024
+    - id: siglip2_large_patch16_256
+      hf_hub_id: google/siglip2-large-patch16-256
+      image_size: 256
+      eval_batch_size: 1024
+    - id: siglip2_large_patch16_384
+      hf_hub_id: google/siglip2-large-patch16-384
+      image_size: 384
+      eval_batch_size: 1024
+    - id: siglip2_large_patch16_512
+      hf_hub_id: google/siglip2-large-patch16-512
+      image_size: 512
+      eval_batch_size: 1024
+    - id: siglip2_so400m_patch14_224
+      hf_hub_id: google/siglip2-so400m-patch14-224
+      image_size: 224
+      eval_batch_size: 1024
+    - id: siglip2_so400m_patch14_384
+      hf_hub_id: google/siglip2-so400m-patch14-384
+      image_size: 384
+      eval_batch_size: 1024
+    - id: siglip2_so400m_patch16_256
+      hf_hub_id: google/siglip2-so400m-patch16-256
+      image_size: 256
+      eval_batch_size: 1024
+    - id: siglip2_so400m_patch16_384
+      hf_hub_id: google/siglip2-so400m-patch16-384
+      image_size: 384
+      eval_batch_size: 1024
+    - id: siglip2_so400m_patch16_512
+      hf_hub_id: google/siglip2-so400m-patch16-512
+      image_size: 512
+      eval_batch_size: 512
+    - id: siglip2_giant_opt_patch16_256
+      hf_hub_id: google/siglip2-giant-opt-patch16-256
+      image_size: 256
+      eval_batch_size: 1024
+    - id: siglip2_giant_opt_patch16_384
+      hf_hub_id: google/siglip2-giant-opt-patch16-384
+      image_size: 384
+      eval_batch_size: 512
+evaluation:
+  eval_samples: 4096
+reward:
+  acc_weight: 10.0
+  bops_weight: 1.0
+arch:
+  policy_lr: 3e-4
+  num_epochs: 1
+  num_eval_samples: 4096
+  top_k: 8
+  top_k_adaptive: true
+  top_k_min_unique: 8
+  top_k_max_samples: 32
+  top_k_top_p: 0.95
+  top_k_temperature: 0.7

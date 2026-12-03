@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Datasets / model caches (downloaded by scripts/download_*.py)
+data/
+*.zip
+
+# Run outputs (learned policies under outputs/policies/ are tracked on purpose)
+outputs/*
+!outputs/policies/
+*.pt
+*.pth
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*.pptx

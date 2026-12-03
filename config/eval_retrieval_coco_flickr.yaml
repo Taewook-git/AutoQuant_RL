@@ -1,0 +1,41 @@
+defaults:
+  prompt_template: a photo of a {}
+  batch_size: 32
+  num_workers: 0
+datasets:
+  - name: coco_retrieval
+    kind: retrieval
+    dataset_path: outputs/retrieval/coco_val_5k_bank.pt
+    karpathy_json: data/eval/coco/karpathy/dataset_coco.json
+    images_root: data/eval/coco/val2014
+    split: val
+    rebuild: false
+    batch_size: 32
+    max_images: 5000
+    max_texts: 25000
+    build_batch_size: 32
+    build_device: cuda
+    topk:
+      - 1
+      - 5
+      - 10
+    tasks:
+      - retrieval
+  - name: flickr30k_retrieval
+    kind: retrieval
+    dataset_path: outputs/retrieval/flickr30k_test_bank.pt
+    karpathy_json: data/eval/flickr30k/dataset_flickr30k.json
+    images_root: data/eval/flickr30k/Images
+    split: test
+    rebuild: false
+    batch_size: 32
+    max_images: 30000
+    max_texts: 150000
+    build_batch_size: 32
+    build_device: cuda
+    topk:
+      - 1
+      - 5
+      - 10
+    tasks:
+      - retrieval

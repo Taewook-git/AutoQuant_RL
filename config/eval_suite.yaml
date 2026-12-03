@@ -1,0 +1,77 @@
+defaults:
+  prompt_template: a photo of a {}
+  shots: 32
+  batch_size: 32
+  num_workers: 0
+datasets:
+- name: imagenet1k
+  kind: image_folder
+  root: data/eval/imagenet1k/val
+  splits:
+    val: val
+  prompt_template: a photo of a {}
+  tasks:
+  - zero_shot
+  - baseline
+- name: imagenet_v2
+  kind: image_folder
+  root: data/eval/imagenet_v2_processed
+  splits:
+    matched-frequency: matched-frequency
+    top-images: top-images
+    threshold-0.7: threshold-0.7
+  prompt_template: a photo of a {}
+  tasks:
+  - zero_shot
+  - robustness
+- name: coco_retrieval
+  kind: retrieval
+  dataset_path: outputs/retrieval/coco_val_bank.pt
+  karpathy_json: data/eval/coco/karpathy/dataset_coco.json
+  images_root: data/eval/coco/val2014
+  split: val
+  rebuild: true
+  batch_size: 32
+  max_images: 5000
+  max_texts: 25000
+  build_batch_size: 32
+  build_device: cpu
+  topk:
+  - 1
+  - 5
+  - 10
+  tasks:
+  - retrieval
+- name: flickr30k_retrieval
+  kind: retrieval
+  dataset_path: outputs/retrieval/flickr30k_test_bank.pt
+  karpathy_json: data/eval/flickr30k/dataset_flickr30k.json
+  images_root: data/eval/flickr30k/Images
+  split: test
+  rebuild: true
+  batch_size: 32
+  max_images: 30000
+  max_texts: 150000
+  build_batch_size: 32
+  build_device: cpu
+  topk:
+  - 1
+  - 5
+  - 10
+  tasks:
+  - retrieval
+evaluation:
+  eval_samples: 4096
+reward:
+  acc_weight: 10.0
+  bops_weight: 1.0
+arch:
+  policy_lr: 3e-4
+  num_epochs: 1
+  num_eval_samples: 4096
+  top_k: 8
+  top_k_adaptive: true
+  top_k_min_unique: 8
+  top_k_max_samples: 32
+  top_k_top_p: 0.95
+  top_k_temperature: 0.7

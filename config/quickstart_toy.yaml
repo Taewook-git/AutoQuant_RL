@@ -1,0 +1,169 @@
+# Quickstart (smoke test): synthetic one-block transformer, no dataset or model download.
+# The toy workload has a single evaluation window, so one epoch == one policy update;
+# arch.num_epochs therefore sets the number of REINFORCE updates.
+#   python train_search.py --config config/quickstart_toy.yaml --backend cpu
+model_name: toy_transformer
+seed: 42
+action_space:
+  gpu:
+    weights:
+    - fp16
+    - fp32
+    activations:
+    - a16
+  cpu:
+    weights:
+    - fp32
+    - w8
+    - w4
+    activations:
+    - a32
+weight_penalty: 0.0
+reward:
+  lat_weight: 1.0
+  acc_weight: 10.0
+  bops_weight: 1.0
+tensor_specs:
+- layer: layer_0
+  module: q_proj
+  op: q_proj
+  shape:
+  - 1
+  - 128
+  - 768
+  gemm:
+  - 128
+  - 768
+  - 768
+  weights:
+  - fp32
+  - fp16
+  - w8
+  - w4
+  activations:
+  - a16
+  - a32
+- layer: layer_0
+  module: k_proj
+  op: k_proj
+  shape:
+  - 1
+  - 128
+  - 768
+  gemm:
+  - 128
+  - 768
+  - 768
+  weights:
+  - fp32
+  - fp16
+  - w8
+  - w4
+  activations:
+  - a16
+  - a32
+- layer: layer_0
+  module: v_proj
+  op: v_proj
+  shape:
+  - 1
+  - 128
+  - 768
+  gemm:
+  - 128
+  - 768
+  - 768
+  weights:
+  - fp32
+  - fp16
+  - w8
+  - w4
+  activations:
+  - a16
+  - a32
+- layer: layer_0
+  module: o_proj
+  op: o_proj
+  shape:
+  - 1
+  - 128
+  - 768
+  gemm:
+  - 128
+  - 768
+  - 768
+  weights:
+  - fp32
+  - fp16
+  - w8
+  - w4
+  activations:
+  - a16
+  - a32
+- layer: layer_0
+  module: ffn1
+  op: ffn1
+  shape:
+  - 1
+  - 128
+  - 3072
+  gemm:
+  - 128
+  - 768
+  - 3072
+  weights:
+  - fp32
+  - fp16
+  - w8
+  - w4
+  activations:
+  - a16
+  - a32
+- layer: layer_0
+  module: ffn2
+  op: ffn2
+  shape:
+  - 1
+  - 128
+  - 768
+  gemm:
+  - 128
+  - 3072
+  - 768
+  weights:
+  - fp32
+  - fp16
+  - w8
+  - w4
+  activations:
+  - a16
+  - a32
+evaluation:
+  workload: toy
+  hidden_size: 768
+  ffn_hidden: 3072
+  num_classes: 16
+  seq_len: 128
+  calibration_samples: 16
+  eval_samples: 64
+  seed: 42
+  calibration:
+    method: percentile
+    percentile: 99.9
+latency:
+  strict_missing: true
+latency_lut:
+  gpu: latency_lut/luts/gpu_bnb.json
+  cpu: latency_lut/luts/cpu_openvino.json
+logging:
+  save_dir: outputs/quickstart_toy
+training:
+  compute_device: cpu
+arch:
+  policy_lr: 0.05
+  num_epochs: 40
+  top_k: 8
+  gumbel_tau_start: 1.0
+  gumbel_tau_end: 0.5
+  entropy_coef_start: 0.01
+  entropy_coef_end: 0.01
